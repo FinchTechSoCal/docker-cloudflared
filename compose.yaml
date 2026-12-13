@@ -1,0 +1,17 @@
+name: cloudflared
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    hostname: ${TUNNEL_HOSTNAME}
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --region us run
+    environment:
+      - "TUNNEL_TOKEN=${TUNNEL_TOKEN}"
+    networks:
+      - default
+
+networks:
+  default:
+    name: ${CONNET}
+    external: true
