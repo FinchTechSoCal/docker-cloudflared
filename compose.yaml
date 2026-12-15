@@ -5,7 +5,7 @@ services:
     container_name: cloudflared
     hostname: ${TUNNEL_HOSTNAME}
     restart: unless-stopped
-    command: ${TUNNEL_COMMAND}
+    command: ${TUNNEL_COMMAND:-tunnel --no-autoupdate --region us run}
     environment:
       - "TUNNEL_TOKEN=${TUNNEL_TOKEN}"
     networks:
